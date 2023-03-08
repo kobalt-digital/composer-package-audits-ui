@@ -10,7 +10,6 @@ use Illuminate\Support\Collection;
 
 class AuditsModel
 {
-
     protected static $models;
 
     public static function all(): Collection
@@ -49,12 +48,16 @@ class AuditsModel
 
                         $value = $item->{$relation->name};
 
+                        if (!$value) {
+                            return '-';
+                        }
+
                         // If merge contains the old / new value of the relation, we can use that instead
                         if (isset($merge[$attribute->name])) {
                             $value = $relation->related::find($merge[$attribute->name]);
                         }
 
-                        $column = collect(['name', 'title', 'username'])->first(fn($column) => isset($value->{$column}));
+                        $column = collect(['name', 'title', 'username', 'company'])->first(fn($column) => isset($value->{$column}));
 
                         if (!$column) {
                             $column = $value->getKeyName();
@@ -71,6 +74,10 @@ class AuditsModel
                         $model = AuditsModel::all()->filter(fn($model) => $model->class === $relation->related)->first();
 
                         if (!$model) {
+                            return null;
+                        }
+
+                        if (!$item->{$relation->name}) {
                             return null;
                         }
 
@@ -110,5 +117,4 @@ class AuditsModel
     {
         return self::all()->filter(fn($model) => $model->slug === $name)->first();
     }
-
 }
