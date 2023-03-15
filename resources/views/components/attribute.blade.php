@@ -22,7 +22,11 @@
             @if ($attribute->phpType)
                 <x-dynamic-component :component="$component" :value="$value" />
             @else
-                <span>{{ $value }}</span>
+                @if (is_string($value))
+                    <span>{{ $value }}</span>
+                @else
+                    <span>?</span>
+                @endif
             @endif
 
         @if ($link)
