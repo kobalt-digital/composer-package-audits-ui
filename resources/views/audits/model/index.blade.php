@@ -29,7 +29,9 @@
                             @endforeach
                             
                             <td class="py-2 px-4">
-                                <a href="{{ route('audits-ui.model.show', [$auditModel->slug, $item->id]) }}" class="text-indigo-600 hover:text-indigo-900">View</a>
+                                @if ($auditModel->slug && $item->id)
+                                    <a href="{{ route('audits-ui.model.show', [$auditModel->slug, $item->id]) }}" class="text-indigo-600 hover:text-indigo-900">View</a>
+                                @endif
                             </td>
                         </tr>
                     @empty
@@ -43,6 +45,6 @@
     </div>
 
     <div>
-        {{ $items->links() }}
+        {{ $items->links('audits-ui::vendor.pagination.tailwind') }}
     </div>
 </x-audits-ui::layout>
