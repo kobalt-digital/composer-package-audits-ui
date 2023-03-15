@@ -37,7 +37,7 @@
 <div class="mb-4 flex justify-between">
   <div>
     <a href="{{ $model ? route('audits-ui.model.index', ['model' => $model]) : null }}">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 inline-block">
         <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
       </svg>
       {{ __('Back') }}
@@ -169,7 +169,16 @@
         <tr class="border-b border-gray-200">
           <td class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">{{ __('User') }}</td>
           <td class="px-3 py-3.5 text-left text-sm text-gray-500">
-            {{ $audit->user }}
+            @if ($audit->user)
+                {{ $audit->user->name ?? 'No name' }}<br>
+                {{ $audit->user->email ?? 'No email' }}<br>
+
+                <button class="underline hover:no-underline toggle-more-info">Show more info</button>
+
+                <div class="hidden more-info break-all">{{ $audit->user }}</div>
+            @else
+                <p>No user or deleted.</p>
+            @endif
           </td>
         </tr>
       </tbody>
@@ -217,4 +226,8 @@
   </div>
 @endif
 
-
+<script>
+    document.querySelector('.toggle-more-info').addEventListener('click', function () {
+        this.nextElementSibling.classList.toggle('hidden');
+    });
+</script>
