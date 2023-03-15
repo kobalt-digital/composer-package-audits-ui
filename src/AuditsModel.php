@@ -43,7 +43,11 @@ class AuditsModel
 
                     $attribute->value = function ($item, $merge = []) use ($relation, $attribute) {
                         if (!$relation) {
-                            return $item->{$attribute->name};
+                            try {
+                                return $item->{$attribute->name};
+                            } catch (\Exception $e) {
+                                return '?';
+                            }
                         }
 
                         $value = $item->{$relation->name};
@@ -87,7 +91,6 @@ class AuditsModel
                         if (isset($merge[$attribute->name])) {
                             $id = $merge[$attribute->name];
                         }
-                        //dd($id);
 
                         return route('audits-ui.model.show', [$model->slug, $id]);
                     };
