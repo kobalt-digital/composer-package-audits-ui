@@ -35,6 +35,7 @@ class AuditsModel
 
                     $attribute->relation = $relation;
 
+                    // TODO: Doesn't work for nested relations
                     if ($relation) {
                         $label = $relation->name;
                     }
@@ -61,7 +62,7 @@ class AuditsModel
                             $value = $relation->related::find($merge[$attribute->name]);
                         }
 
-                        $column = collect(['name', 'title', 'username', 'company'])->first(fn($column) => isset($value->{$column}));
+                        $column = collect(['name', 'full_name', 'first_name', 'last_name', 'title', 'username', 'company'])->first(fn($column) => isset($value->{$column}));
 
                         if (!$column) {
                             $column = $value->getKeyName();
