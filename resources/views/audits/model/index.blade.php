@@ -1,21 +1,24 @@
 <x-audits-ui::layout>
-    <form class="mb-4">
-        <label for="search" class="sr-only">{{ __('Search') }}</label>
-        <input type="text" name="search" id="search" class="block px-4 py-2 rounded-md border border-gray-300 shadow-sm shadow focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" placeholder="Search" />
+    <form class="flex justify-between mb-4">
+        <h1 class="text-3xl font-semibold text-gray-700">{{ $auditModel->name }}</h1>
+
+        <div class="flex">
+            <label for="search" class="sr-only">{{ __('Search') }}</label>
+            <input type="text" name="search" id="search" class="block px-4 py-2 rounded-md border border-gray-300 shadow-sm shadow focus:border-[#f24725] focus:ring-[#f24725] sm:text-sm w-64 mr-2" placeholder="Search" />
+            <button type="submit" class="px-4 py-2 bg-[#f24725] text-white rounded-md font-semibold">{{ __('Search') }}</button>
+        </div>
     </form>
 
-    <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg mb-4">
+    <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-10 md:rounded-md mb-4">
         <div class="overflow-x-scroll">
             <table class="min-w-full divide-y divide-gray-300">
                 <thead class="bg-gray-50">
                     <tr>
                         @foreach ($auditModel->attributes as $attribute)
-                            @if (!$attribute->hidden)
-                                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900" title="{{ $attribute->name }}">{{ $attribute->label }}</th>
-                            @endif
+                            <th scope="col" class="px-4 py-3 text-left text-sm font-semibold text-gray-900" title="{{ $attribute->name }}">{{ $attribute->label }}</th>
                         @endforeach
                         
-                        <th><!-- Actions --></th>
+                        <th scope="col" class="px-4 py-3 text-left text-sm font-semibold text-gray-900" title="Actions">Actions</th>
                     </tr>
                 </thead>
 
