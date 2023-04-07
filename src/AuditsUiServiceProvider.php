@@ -32,10 +32,8 @@ class AuditsUiServiceProvider extends PackageServiceProvider
         Blade::componentNamespace('Kobalt\\AuditsUi\\View\\Components', 'audits-ui');
     }
 
-    public function boot()
+    public function packageBooted()
     {
-        parent::boot();
-
         Gate::define('viewAuditsUi', function (User $user) {
             foreach (config('audits-ui.users_can_view') as $email) {
                 if (Str::endsWith($user->email, $email)) {
