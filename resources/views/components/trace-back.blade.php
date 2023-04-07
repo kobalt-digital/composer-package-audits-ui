@@ -128,7 +128,7 @@
                                     </svg>
                                 </span>
                             @endif
-                            {{ $audit->created_at->diffForHumans() }}
+                            {{ $audit->created_at->format('d M Y - H:i') }}
                         </div>
                         <small>
                             {{ $count = count(array_filter(array_merge($audit->old_values, $audit->new_values))) }}
