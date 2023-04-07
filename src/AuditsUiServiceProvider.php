@@ -37,7 +37,11 @@ class AuditsUiServiceProvider extends PackageServiceProvider
         parent::boot();
 
         Gate::define('viewAuditsUi', function (User $user) {
-            return Str::endsWith($user->email, '@kobaltdigital.nl');            
+            foreach (config('audits-ui.users_can_view') as $email) {
+                if (Str::endsWith($user->email, $email)) {
+                    return true;
+                }
+            }
         });
     }
 }
