@@ -25,6 +25,7 @@ class AuditsUiServiceProvider extends PackageServiceProvider
             ->hasConfigFile()
             ->hasRoute('web')
             ->hasAssets()
+            ->hasTranslations()
             ->hasViews();
             //->hasMigration('create_audits-ui_table')
             //->hasCommand(AuditsUiCommand::class);
