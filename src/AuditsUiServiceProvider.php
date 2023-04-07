@@ -2,9 +2,12 @@
 
 namespace Kobalt\AuditsUi;
 
-use Livewire\Livewire;
-use Kobalt\AuditsUi\Http\Livewire\TraceBack;
+use Illuminate\Foundation\Auth\User;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Str;
+use Kobalt\AuditsUi\Http\Livewire\TraceBack;
+use Livewire\Livewire;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 
@@ -27,5 +30,14 @@ class AuditsUiServiceProvider extends PackageServiceProvider
             //->hasCommand(AuditsUiCommand::class);
 
         Blade::componentNamespace('Kobalt\\AuditsUi\\View\\Components', 'audits-ui');
+    }
+
+    public function boot()
+    {
+        parent::boot();
+
+        Gate::define('viewAuditsUi', function (User $user) {
+            return Str::endsWith($user->email, '@kobaltdigital.nl');            
+        });
     }
 }
