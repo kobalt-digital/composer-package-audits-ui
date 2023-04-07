@@ -22,7 +22,11 @@ class AuditController extends Controller
     {
         $modelInfo = AuditsModel::find($model);
 
-        $item = $modelInfo->class::find($model_id);
+        if (!$modelInfo) {
+            abort(404);
+        }
+
+        $item = $modelInfo->class::findOrFail($model_id);
 
         $audits = $item->audits()
             ->orderBy('created_at', 'desc')
