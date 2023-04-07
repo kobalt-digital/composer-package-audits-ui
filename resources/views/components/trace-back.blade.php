@@ -53,7 +53,7 @@
     </div>
 
     @if ($selectedAudit)
-        <span class="isolate inline-flex rounded-md shadow-sm border">
+        <span class="isolate inline-flex rounded-md border">
 
             <a href="{{ route('audits-ui.model.audit.show', ['model' => $model, 'model_id' => $modelId, 'audit_id' => optional($prevAudit)->id ?? $currentAudit->id]) }}"
                 @class([
