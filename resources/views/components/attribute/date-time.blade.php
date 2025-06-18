@@ -2,8 +2,8 @@
     'value' => null,
 ])
 
-@if ($value instanceof \Illuminate\Support\Carbon)
-  <span>{{ $value->format('d M Y - H:i') }}</span>
+@if ($value instanceof \Illuminate\Support\Carbon || $value instanceof \Carbon\CarbonInterface)
+    <span>{{ $value->format('d M Y - H:i') }}</span>
 @else
-  <span>{{ $value }}</span>
+    <span>{{ $value }}</span>
 @endif
