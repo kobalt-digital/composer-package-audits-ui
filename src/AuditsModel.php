@@ -10,7 +10,6 @@ use Illuminate\Support\Collection;
 
 class AuditsModel
 {
-
     protected static $models;
 
     public static function all(): Collection
@@ -36,6 +35,7 @@ class AuditsModel
 
                     $attribute->relation = $relation;
 
+                    // TODO: Doesn't work for nested relations
                     if ($relation) {
                         $label = $relation->name;
                     }
@@ -44,17 +44,25 @@ class AuditsModel
 
                     $attribute->value = function ($item, $merge = []) use ($relation, $attribute) {
                         if (!$relation) {
-                            return $item->{$attribute->name};
+                            try {
+                                return $item->{$attribute->name};
+                            } catch (\Exception $e) {
+                                return '?';
+                            }
                         }
 
                         $value = $item->{$relation->name};
+
+                        if (!$value) {
+                            return '-';
+                        }
 
                         // If merge contains the old / new value of the relation, we can use that instead
                         if (isset($merge[$attribute->name])) {
                             $value = $relation->related::find($merge[$attribute->name]);
                         }
 
-                        $column = collect(['name', 'title', 'username'])->first(fn($column) => isset($value->{$column}));
+                        $column = collect(['name', 'full_name', 'first_name', 'last_name', 'title', 'username', 'company'])->first(fn($column) => isset($value->{$column}));
 
                         if (!$column) {
                             $column = $value->getKeyName();
@@ -74,13 +82,16 @@ class AuditsModel
                             return null;
                         }
 
+                        if (!$item->{$relation->name}) {
+                            return null;
+                        }
+
                         $id = $item->{$relation->name}->id;
 
                         // If merge contains the old / new value of the relation, we can use that instead
                         if (isset($merge[$attribute->name])) {
                             $id = $merge[$attribute->name];
                         }
-                        //dd($id);
 
                         return route('audits-ui.model.show', [$model->slug, $id]);
                     };
@@ -110,5 +121,4 @@ class AuditsModel
     {
         return self::all()->filter(fn($model) => $model->slug === $name)->first();
     }
-
 }

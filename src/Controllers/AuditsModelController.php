@@ -2,6 +2,7 @@
 
 namespace Kobalt\AuditsUi\Controllers;
 
+use Illuminate\Http\Request;
 use ReflectionClass;
 use Illuminate\Support\Str;
 use OwenIt\Auditing\Auditable;
@@ -16,19 +17,24 @@ use Illuminate\Contracts\Foundation\Application;
 class AuditsModelController extends Controller
 {
     /**
-     * @param $model
+     * @param Request $request
+     * @param string $model
      *
      * @return Application|Factory|View
      */
-    public function index($model): View|Factory|Application
+    public function index(Request $request, string $model): View|Factory|Application
     {
         $auditModel = AuditsModel::find($model);
 
-        $items = $auditModel->class::with($auditModel->relations->pluck('name')->toArray())->paginate();
+        $items = $auditModel->class::with($auditModel->relations->pluck('name')->toArray());
+
+        if ($request->has('search') && $auditModel->attributes->firstWhere('type', 'string(255)')) {
+            $items->where($auditModel->attributes->firstWhere('type', 'string(255)')->name, 'like', '%' . $request->get('search') . '%');
+        }
 
         return view('audits-ui::audits.model.index', [
             'auditModel' => $auditModel,
-            'items' => $items,
+            'items' => $items->paginate(),
         ]);
     }
 

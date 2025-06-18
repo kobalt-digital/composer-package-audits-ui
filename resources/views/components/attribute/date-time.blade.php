@@ -3,7 +3,7 @@
 ])
 
 @if ($value instanceof \Illuminate\Support\Carbon)
-  <span>{{ $value->diffForHumans() }}</span>
+  <span>{{ $value->format('d M Y - H:i') }}</span>
 @else
   <span>{{ $value }}</span>
 @endif

@@ -8,6 +8,7 @@
 @php
     $component = 'audits-ui::attribute.' . str()->of($attribute->phpType)->kebab();
 @endphp
+
 @if (!$attribute->hidden)
     <span
         @class([
@@ -22,7 +23,11 @@
             @if ($attribute->phpType)
                 <x-dynamic-component :component="$component" :value="$value" />
             @else
-                <span>{{ $value }}</span>
+                @if (is_string($value))
+                    <span class="break-words">{{ $value }}</span>
+                @else
+                    <span>?</span>
+                @endif
             @endif
 
         @if ($link)
