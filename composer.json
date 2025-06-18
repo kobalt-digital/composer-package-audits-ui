@@ -1,12 +1,12 @@
 {
-    "name": "kobalt/audits-ui",
+    "name": "kobalt/audits-package",
     "description": "This is my package audits-ui",
     "keywords": [
         "Kobalt",
         "laravel",
         "audits-ui"
     ],
-    "homepage": "https://github.com/kobalt/audits-ui",
+    "homepage": "https://github.com/kobalt-digital/audits-package",
     "license": "MIT",
     "authors": [
         {
