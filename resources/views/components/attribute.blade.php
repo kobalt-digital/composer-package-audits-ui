@@ -6,7 +6,11 @@
 ])
 
 @php
-    $component = 'audits-ui::attribute.' . str()->of($attribute->phpType)->kebab();
+    $type = match($attribute->phpType) {
+        '\Carbon\CarbonInterface' => 'date-time',
+        default => $attribute->phpType,
+    };
+    $component = 'audits-ui::attribute.' . str()->of($type)->kebab();
 @endphp
 
 @if (!$attribute->hidden)
@@ -20,7 +24,7 @@
             <a class="text-blue-500" href="{{ $link }}">
         @endif
 
-            @if ($attribute->phpType)
+            @if ($type)
                 <x-dynamic-component :component="$component" :value="$value" />
             @else
                 @if (is_string($value))
