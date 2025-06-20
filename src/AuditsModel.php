@@ -65,7 +65,12 @@ class AuditsModel
                         $column = collect(['name', 'full_name', 'first_name', 'last_name', 'title', 'username', 'company'])->first(fn($column) => isset($value->{$column}));
 
                         if (!$column) {
-                            $column = $value->getKeyName();
+                            try {
+                                $column = $value->getKeyName();
+                            } catch (\Exception $e) {
+                                // Work around for when $value is a many to many
+                                return '-';
+                            }
                         }
 
                         return $value->{$column};
