@@ -10,6 +10,9 @@
         '\Carbon\CarbonInterface' => 'date-time',
         default => $attribute->phpType,
     };
+    if ($type === 'array') {
+        $type = 'string';
+    }
     $component = 'audits-ui::attribute.' . str()->of($type)->kebab();
 @endphp
 
